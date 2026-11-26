@@ -1,89 +1,44 @@
-```
- ______ _______   _____ ______   _   __  ___   _   _______ _____ _     
-|___  /|  ___\ \ / / _ \|  _  \ | | / / / _ \ | \ | |  _  \_   _| |    
-   / / | |__  \ V / /_\ \ | | | | |/ / / /_\ \|  \| | | | | | | | |    
-  / /  |  __|  \ /|  _  | | | | |    \ |  _  || . ` | | | | | | | |    
-./ /___| |___  | || | | | |/ /  | |\  \| | | || |\  | |/ / _| |_| |____
-\_____/\____/  \_/\_| |_/___/   \_| \_/\_| |_/\_| \_/___/  \___/\_____/
-```
+### Zeyad Kandil
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=3000&pause=500&color=00F7FF&center=true&vCenter=true&width=600&lines=AI+%26+Robotics+Engineer;Mechatronics+%7C+ML+%7C+Autonomous+Systems;Always+building+something" alt="Typing SVG" />
-</p>
+**AI & Robotics engineer** — computer vision, robot control, and autonomous systems.
+
+M.Sc. AI & Robotics @ Sapienza University of Rome · B.Sc. Mechatronics Engineering
+
+I build systems that perceive and act: segmentation models that run on real
+imagery, controllers that stay safe when the plant misbehaves, and simulators
+that make the behaviour visible. Every project below reports numbers I measured,
+including the ones that came out worse than expected.
 
 ---
 
-<img align="right" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ZJoker10&layout=compact&theme=radical&hide_border=true&bg_color=0D1117&title_color=FF6B6B&text_color=FFFFFF&icon_color=00F7FF" width="300" />
+## Selected work
 
-### ⚡ Whoami
+| Project | What it does | Measured result |
+|:--|:--|:--|
+| **[remote-sensing-segmentation](https://github.com/ZJoker10/remote-sensing-segmentation)** | Building and water segmentation from aerial/satellite imagery, with a local upload app and shadow-derived building heights | **0.884 test IoU** buildings (WHU), **0.706 IoU** water (LoveDA) |
+| **[learned-tracking](https://github.com/ZJoker10/learned-tracking)** | Benchmark of analytic motion profiles against PD, computed-torque and LQR control on a MuJoCo two-link arm | Compared under payload, friction and latency mismatch |
+| **[trajectory-control-ros2](https://github.com/ZJoker10/trajectory-control-ros2)** | Five trajectory planners for ROS 2 Jazzy — trapezoidal, cubic, quintic, S-curve and multi-segment — as a composable node | Unit + integration tests, Google Benchmark timings, CI |
+| **[rehab-exoskeleton](https://github.com/ZJoker10/rehab-exoskeleton)** | Safety-first control for a DIY upper-limb rehab exoskeleton built from repurposed car window motors | 1 kHz deterministic loop, impedance/admittance control, E-stop, watchdog, thermal limits |
+| **[distilml](https://github.com/ZJoker10/distilml)** | Train, compare and explain classical ML models — written from scratch in NumPy | No sklearn in the implementation path |
 
-```python
-class ZeyadKandil:
-    def __init__(self):
-        self.name = "Zeyad Kandil"
-        self.role = "AI & Robotics Engineer"
-        self.education = [
-            "M.Sc. AI & Robotics @ Sapienza, Rome",
-            "B.Sc. Mechatronics Engineering"
-        ]
-        self.code = ["Python", "C++", "Go", "JavaScript", "GLSL"]
-        self.stack = ["PyTorch", "ROS2", "OpenCV", "Three.js", "Docker"]
-        self.interests = ["Deep Learning", "Computer Vision", "Autonomous Systems"]
-        self.mood = "Building things that move and think 🤖"
-```
+## Also here
+
+- **[ik-arm-inverse-kinematics-ros2-node](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node)** — 6-DOF inverse kinematics via an SVD-based damped pseudo-inverse, as a ROS 2 action server.
+- **[vark-check](https://github.com/ZJoker10/vark-check)** — a study agent that *tests* a learner's preferences instead of assuming them.
+- **[interactive-space-exploration](https://github.com/ZJoker10/interactive-space-exploration)** — WebGL/Three.js orbital system with an articulated deployable satellite.
+- **[Drone_Lab_V2](https://github.com/ZJoker10/Drone_Lab_V2)** — a procedural cyberpunk drone lab: no imported 3D assets, everything generated in code.
 
 ---
 
-### 🛠️ Tech Stack
+## Toolbox
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-FF6B6B?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/C++-00F7FF?style=for-the-badge&logo=c%2B%2B&logoColor=black" />
-  <img src="https://img.shields.io/badge/Go-FFD93D?style=for-the-badge&logo=go&logoColor=black" />
-  <img src="https://img.shields.io/badge/ROS2-6F2DA8?style=for-the-badge&logo=ros&logoColor=white" />
-  <img src="https://img.shields.io/badge/PyTorch-FF6B6B?style=for-the-badge&logo=pytorch&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenCV-00F7FF?style=for-the-badge&logo=opencv&logoColor=black" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Three.js-FFD93D?style=for-the-badge&logo=threedotjs&logoColor=black" />
-</p>
+`Python` · `C++` · `PyTorch` · `ROS 2` · `OpenCV` · `NumPy` · `Go` · `JavaScript` · `Three.js` · `GLSL` · `Docker` · `Linux`
 
 ---
 
-### 📊 GitHub Pulse
+## Contact
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=ZJoker10&show_icons=true&theme=radical&hide_border=true&bg_color=0D1117&title_color=FF6B6B&text_color=FFFFFF&icon_color=00F7FF" width="450" />
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=ZJoker10&theme=radical&hide_border=true&background=0D1117&stroke=00F7FF&fire=FFD93D&ring=FF6B6B&currStreakNum=FFFFFF" width="400" />
-</p>
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Zeyad_Kandil-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/zeyadkandil/)
+[![Email](https://img.shields.io/badge/Email-Zeyadwael464@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:Zeyadwael464@gmail.com)
 
----
-
-### 🚀 Projects That Matter
-
-| Project | Stack | Vibe |
-|:--------|:------|:-----|
-| **Remote Sensing Segmentation** | Python, PyTorch | 🛰️ Semantic segmentation of satellite imagery |
-| **Interactive Space Exploration** | Three.js, WebGL | 🌌 3D space visualization |
-| **Drone Lab** | Three.js, GLSL, Tween.js | 🚁 Cyberpunk drone simulator with custom shaders |
-| **ROS2 Trajectory Control** | C++, ROS2, rclcpp | 🤖 Robot motion planning & control |
-
----
-
-### 📡 Connect
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/zeyadkandil/">
-    <img src="https://img.shields.io/badge/LinkedIn-00F7FF?style=for-the-badge&logo=linkedin&logoColor=black" />
-  </a>
-  <a href="https://github.com/ZJoker10">
-    <img src="https://img.shields.io/badge/GitHub-FF6B6B?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</p>
-
----
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ZJoker10&style=flat-square&color=00F7FF" />
-  <br/>
-  <sub><i>"The best way to predict the future is to build it." — probably some robot</i></sub>
-</p>
+<sub>Most repos here document what I measured and what failed, not just what worked. If a number looks optimistic, the evaluation script is in the repo — run it.</sub>
