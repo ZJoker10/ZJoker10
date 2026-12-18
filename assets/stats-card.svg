@@ -14,9 +14,9 @@
 <line x1="30" y1="88" x2="830" y2="88" stroke="#21262D" stroke-width="1"/>
 <text x="32" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#00F7FF">19</text>
 <text x="32" y="170" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#8B949E" letter-spacing="1">PUBLIC REPOS</text>
-<text x="184" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#FF6B6B">166</text>
+<text x="184" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#FF6B6B">154</text>
 <text x="184" y="170" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#8B949E" letter-spacing="1">CONTRIBUTIONS</text>
-<text x="336" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#FFD93D">28</text>
+<text x="336" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#FFD93D">27</text>
 <text x="336" y="170" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#8B949E" letter-spacing="1">ACTIVE DAYS</text>
 <line x1="496" y1="104" x2="496" y2="228" stroke="#21262D" stroke-width="1"/>
 <text x="524" y="112" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#00F7FF" letter-spacing="1.2">TOP LANGUAGES · BY PROJECT</text>
