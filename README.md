@@ -205,22 +205,22 @@ ships an interactive portfolio with a 2D gating slice viewer.
 <!-- AUTO:REPOS:START -->
 | Repository | What it does | Language | Last push |
 | :--- | :--- | :--- | :---: |
+| [fleetops-inference](https://github.com/ZJoker10/fleetops-inference) | FastAPI + ONNX Runtime microservice for robot telemetry anomaly detection and Remaining Useful Life estimation with quantisation benchmarks. | `Python` | 2026-12-18 |
+| [fleetops-infra](https://github.com/ZJoker10/fleetops-infra) | Production-style Docker Compose + Ansible infrastructure for FleetOps: Caddy TLS edge, Prometheus/Grafana/Loki observability, backups and tested restore drills. | `Shell` | 2026-12-18 |
+| [fleetops-backend](https://github.com/ZJoker10/fleetops-backend) | Java 21 + Spring Boot fleet telemetry, alerting and live SSE API with JWT RBAC, PostgreSQL, MQTT and Prometheus. | `Java` | 2026-12-18 |
 | [ros2-demo-doctor](https://github.com/ZJoker10/ros2-demo-doctor) | Bounded read-only checklist checker for ROS 2 graphs with scrubbed receipts | `Python` | 2026-12-18 |
 | [remote-sensing-segmentation](https://github.com/ZJoker10/remote-sensing-segmentation) | Building and water segmentation on aerial/satellite imagery — 0.884 test IoU (WHU), 0.706 water IoU (LoveDA), tiled inference, shadow-based building height, and a local upload app | `Python` | 2026-12-18 |
 | [satellite-building-segmentation](https://github.com/ZJoker10/satellite-building-segmentation) | Building footprint segmentation with a SatMAE++ ViT-L encoder and SwinUNet decoder — SAM pseudo-labels, GNN refinement, 0.8083 test IoU on WHU | `Jupyter Notebook` | 2026-12-18 |
-| [ik-arm-inverse-kinematics-ros2-node](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node) | ROS 2 node for 6-DOF arm inverse kinematics — forward kinematics, numerical Jacobian, SVD-based damped pseudo-inverse (Levenberg-Marquardt), IK action interface and tests | `C++` | 2026-12-18 |
-| [Drone_Lab_V2](https://github.com/ZJoker10/Drone_Lab_V2) | NEXUS-7 — a cyberpunk drone lab in Three.js with fully procedural models, PBR textures, custom shaders and neon lighting | `JavaScript` | 2026-12-07 |
-| [vark-check](https://github.com/ZJoker10/vark-check) | An AI study agent that tests learning preferences instead of assuming them. Reply Student Tech Clash 2026. | `Python` | 2026-11-26 |
 <!-- AUTO:REPOS:END -->
 
 ### Recent public activity
 
 <!-- AUTO:ACTIVITY:START -->
-- **2026-12-18** · Released [v0.2.0](https://github.com/ZJoker10/ros2-demo-doctor/releases/tag/v0.2.0) in [ros2-demo-doctor](https://github.com/ZJoker10/ros2-demo-doctor)
-- **2026-12-07** · Pushed to [Drone_Lab_V2](https://github.com/ZJoker10/Drone_Lab_V2)
-- **2026-12-04** · Pushed to [ik_sim](https://github.com/ZJoker10/ik_sim)
-- **2026-12-04** · Pushed to [ik_moe](https://github.com/ZJoker10/ik_moe)
-- **2026-12-04** · Created branch `main` in [ik_moe](https://github.com/ZJoker10/ik_moe)
+- **2026-12-18** · Pushed to [ros2-demo-doctor](https://github.com/ZJoker10/ros2-demo-doctor)
+- **2026-12-18** · Created branch `fix/ik-action-failure-safety` in [ik-arm-inverse-kinematics-ros2-node](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node)
+- **2026-12-18** · Pushed to [remote-sensing-segmentation](https://github.com/ZJoker10/remote-sensing-segmentation)
+- **2026-12-18** · Created branch `feat/synthetic-no-checkpoint-preview` in [remote-sensing-segmentation](https://github.com/ZJoker10/remote-sensing-segmentation)
+- **2026-12-18** · Pushed to [ik_sim](https://github.com/ZJoker10/ik_sim)
 <!-- AUTO:ACTIVITY:END -->
 
 <p align="center">
