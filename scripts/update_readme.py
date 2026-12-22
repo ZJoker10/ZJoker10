@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import calendar
 import json
+import math
 import os
 import sys
 import urllib.error
@@ -584,6 +585,124 @@ def render_contributions_skyline_svg(contributions: dict) -> str:
     return "\n".join(parts) + "\n"
 
 
+def render_today_svg(contributions: dict) -> str:
+    """Render a small daily Lissajous glyph derived from the last 7 day counts."""
+    width, height = 860, 148
+    days = contributions["days"]
+    last_seven = days[-7:] if len(days) >= 7 else days
+    counts = [int(day.get("count", 0)) for day in last_seven]
+    total_seven = sum(counts)
+    peak = max(counts, default=0)
+    active = sum(1 for count in counts if count > 0)
+    weighted = sum((index + 1) * count for index, count in enumerate(counts))
+    frame_date = (last_seven[-1].get("date") if last_seven else "") or "unknown"
+
+    # Deterministic Lissajous parameters derived only from the 7-day counts.
+    if total_seven <= 0:
+        freq_x, freq_y, phase_deg = 2, 3, 90
+    else:
+        freq_x = 2 + active % 3
+        freq_y = 3 + (peak + total_seven) % 3
+        phase_deg = (total_seven * 11 + weighted) % 360
+    duration_s = 5.0 + (total_seven % 5)
+    phase = math.radians(phase_deg)
+
+    center_x, center_y = 101.0, 84.0
+    radius_x, radius_y = 54.0, 31.0
+    samples = 180
+    points: list[tuple[float, float]] = []
+    for index in range(samples + 1):
+        t = 2.0 * math.pi * index / samples
+        x = center_x + radius_x * math.sin(freq_x * t + phase)
+        y = center_y + radius_y * math.sin(freq_y * t)
+        points.append((x, y))
+    path_d = "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in points)
+    start_x, start_y = points[0]
+
+    parts: list[str] = [
+        svg_open(
+            width,
+            height,
+            f"Today's Lissajous glyph for {escape(frame_date)}, derived from the last 7 days of GitHub contributions",
+        ),
+        "<style>",
+        REDUCED_MOTION_CSS,
+        ".reduced-static { display: none; }",
+        "</style>",
+        *shared_defs(width, height),
+        *panel_background(width, height),
+        f'<text x="26" y="29" font-family="{MONO}" font-size="9.5" fill="{CYAN}" '
+        'letter-spacing="1.4">TODAY · LISSAJOUS FROM LAST 7 DAYS</text>',
+        f'<text x="828" y="29" text-anchor="end" font-family="{MONO}" font-size="10.5" '
+        f'fill="{AMBER}">frame {escape(frame_date)}</text>',
+        # Oscilloscope glyph box.
+        f'<rect x="26" y="42" width="150" height="82" rx="8" fill="{BG_INSET}" '
+        f'stroke="{GRID}" stroke-width="1"/>',
+        f'<rect x="26" y="42" width="150" height="82" rx="8" fill="url(#grid)" opacity="0.25"/>',
+        f'<line x1="{center_x}" y1="46" x2="{center_x}" y2="120" stroke="{GRID}" stroke-width="0.8"/>',
+        f'<line x1="30" y1="{center_y}" x2="172" y2="{center_y}" stroke="{GRID}" stroke-width="0.8"/>',
+        f'<path d="{path_d}" fill="none" stroke="{CYAN}" stroke-width="1.2" opacity="0.35" '
+        'filter="url(#glow)" transform="translate(0 0)"/>',
+        f'<path d="{path_d}" fill="none" stroke="{CYAN}" stroke-width="1.1"/>',
+        f'<circle class="motion-only" r="3" fill="{AMBER}" filter="url(#glow)">'
+        f'<animateMotion path="{path_d}" dur="{duration_s:.1f}s" repeatCount="indefinite"/>'
+        "</circle>",
+        f'<circle class="reduced-static" cx="{start_x:.2f}" cy="{start_y:.2f}" r="3" '
+        f'fill="{AMBER}"/>',
+        # Seven-day mini bars.
+        f'<text x="194" y="56" font-family="{MONO}" font-size="8.5" fill="{CYAN}" '
+        'letter-spacing="1.1">7-DAY COUNTS</text>',
+        f'<line x1="194" y1="106" x2="300" y2="106" stroke="{GRID}" stroke-width="1"/>',
+    ]
+    bar_max_height = 32.0
+    weekday_labels = ["S", "M", "T", "W", "T", "F", "S"]
+    for index, day in enumerate(last_seven):
+        count = int(day.get("count", 0))
+        x = 194 + index * 15
+        if count <= 0:
+            bar_height = 1.5
+            fill = DIM
+        else:
+            bar_height = 4.0 + (count / peak) * bar_max_height if peak > 0 else 4.0
+            fill = mix(CYAN, AMBER, count / peak if peak > 0 else 1.0)
+        y = 106 - bar_height
+        weekday = int(day.get("weekday", 0)) % 7
+        parts.append(
+            f'<rect x="{x}" y="{y:.1f}" width="9" height="{bar_height:.1f}" rx="1.5" '
+            f'fill="{fill}"><title>{escape(str(day.get("date", "")))}: {count} '
+            f'{"contribution" if count == 1 else "contributions"}</title></rect>'
+        )
+        parts.append(
+            f'<text x="{x + 4.5:.1f}" y="117" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="7.5" fill="{FAINT}">{weekday_labels[weekday]}</text>'
+        )
+
+    # Readout columns.
+    parts.extend(
+        [
+            f'<text x="334" y="56" font-family="{MONO}" font-size="8.5" fill="{CYAN}" '
+            'letter-spacing="1.1">7-DAY COMMITS</text>',
+            f'<text x="334" y="88" font-family="{MONO}" font-size="27" font-weight="700" '
+            f'fill="{CYAN}">{total_seven}</text>',
+            f'<text x="334" y="106" font-family="{MONO}" font-size="8.5" fill="{MUTED}">'
+            f"peak {peak}/day · {active}/7 active days</text>",
+            f'<text x="514" y="56" font-family="{MONO}" font-size="8.5" fill="{CYAN}" '
+            'letter-spacing="1.1">LISSAJOUS PARAMS</text>',
+            f'<text x="514" y="82" font-family="{MONO}" font-size="11.5" fill="{TEXT}">'
+            f"ax {freq_x} · by {freq_y} · phase {phase_deg}°</text>",
+            f'<text x="514" y="100" font-family="{MONO}" font-size="8.5" fill="{MUTED}">'
+            f"cycle {duration_s:.1f}s · derived from real counts</text>",
+            f'<line x1="26" y1="132" x2="828" y2="132" stroke="{GRID}" stroke-width="1"/>',
+            f'<text x="26" y="142" font-family="{MONO}" font-size="8.5" fill="{FAINT}">'
+            "seed = last 7 days of contribution counts</text>",
+            f'<text x="828" y="142" text-anchor="end" font-family="{MONO}" font-size="8.5" '
+            f'fill="{FAINT}">today.svg · auto-generated from GitHub API</text>',
+            "</svg>",
+        ]
+    )
+    return "\n".join(parts) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -621,6 +740,7 @@ def main() -> int:
             ASSETS / "contributions-skyline.svg": render_contributions_skyline_svg(
                 data["contributions"]
             ),
+            ASSETS / "today.svg": render_today_svg(data["contributions"]),
         }
     except Exception as exc:  # noqa: BLE001 - surface a clear failure for CI logs
         print(f"error: {exc}", file=sys.stderr)
