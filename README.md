@@ -1,19 +1,17 @@
-```
- ______ _______   _____ ______   _   __  ___   _   _______ _____ _     
-|___  /|  ___\ \ / / _ \|  _  \ | | / / / _ \ | \ | |  _  \_   _| |    
-   / / | |__  \ V / /_\ \ | | | | |/ / / /_\ \|  \| | | | | | | | |    
-  / /  |  __|  \ /|  _  | | | | |    \ |  _  || . ` | | | | | | | |    
-./ /___| |___  | || | | | |/ /  | |\  \| | | || |\  | |/ / _| |_| |____
-\_____/\____/  \_/\_| |_/___/   \_| \_/\_| |_/\_| \_/___/  \___/\_____/
-```
+<p align="center">
+  <img src="assets/hero-arm.svg" alt="Animated 2-link robot arm solving inverse kinematics to trace the letters ZK in its workspace, with a fading end-effector trail" width="860" />
+</p>
+
+<h1 align="center">Zeyad Kandil</h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=3000&pause=500&color=00F7FF&center=true&vCenter=true&width=640&lines=AI+%26+Robotics+Engineer;ROS+2+%C2%B7+MuJoCo+%C2%B7+PyTorch;Mechatronics+%7C+Perception+%7C+Control;Building+things+that+move+and+think" alt="Typing SVG" />
+  AI &amp; Robotics Engineer, M.Sc. candidate at Sapienza
 </p>
 
 <p align="center">
   <a href="#whoami">Whoami</a> &nbsp;·&nbsp;
-  <a href="#live-stats">Live stats</a> &nbsp;·&nbsp;
+  <a href="#featured-visuals">Featured visuals</a> &nbsp;·&nbsp;
+  <a href="#contribution-skyline">Contribution skyline</a> &nbsp;·&nbsp;
   <a href="#featured-builds">Featured builds</a> &nbsp;·&nbsp;
   <a href="#more-builds">More builds</a> &nbsp;·&nbsp;
   <a href="#live-from-github">Live from GitHub</a> &nbsp;·&nbsp;
@@ -35,18 +33,14 @@ class ZeyadKandil:
             "M.Sc. AI & Robotics @ Sapienza University of Rome",
             "B.Sc. Mechatronics Engineering",
         ]
-        self.code = ["Python", "C++", "Go", "JavaScript", "GLSL"]
-        self.stack = ["ROS 2", "MuJoCo", "PyTorch", "OpenCV", "Three.js", "Docker"]
+        self.code = ["Python", "C++", "Java", "JavaScript", "GLSL"]
+        self.stack = ["ROS 2", "MuJoCo", "PyTorch", "OpenCV", "FastAPI", "Docker"]
         self.focus = [
             "Machine Learning for Perception",
             "Inverse Kinematics",
             "Motion Control",
             "Remote Sensing",
         ]
-        self.mood = "Building things that move and think 🤖"
-
-    def whoami(self) -> str:
-        return f"{self.name} — {self.role} · {self.location}"
 ```
 
 I build systems that perceive, reason, and move — and I care that the claims are measured:
@@ -55,14 +49,22 @@ any card below to see what shipped.
 
 ---
 
-## Live stats
+## Featured visuals
 
 <p align="center">
-  <img src="assets/stats-card.svg" alt="Zeyad's GitHub stats card: public repositories, contributions, active days and top languages by project" width="860" />
+  <img src="assets/seg-reveal.svg" alt="Real WHU aerial tile revealing a predicted building segmentation mask left to right, with a counter settling at 0.884 test IoU on WHU" width="860" />
 </p>
 
 <p align="center">
-  <img src="assets/contributions.svg" alt="GitHub contribution calendar for the last 12 months" width="856" />
+  <img src="assets/ros-graph.svg" alt="ROS 2 Demo Doctor graph: /mujoco_sim_node publishing joint states and /ik_node offering an IK action, checked read-only by ros2-demo-doctor, with 14 acceptance checks turning green to 14/14 passed" width="860" />
+</p>
+
+---
+
+## Contribution skyline
+
+<p align="center">
+  <img src="assets/contributions-skyline.svg" alt="Isometric 3D skyline of GitHub contributions over the last 12 months, with bar height and cyan-to-amber color showing daily contribution intensity" width="860" />
 </p>
 
 <p align="center">
@@ -70,35 +72,12 @@ any card below to see what shipped.
   <a href="https://github.com/ZJoker10/ZJoker10/actions/workflows/update-readme.yml">GitHub Actions</a> — no third-party stats service.</sub>
 </p>
 
-<p align="center">
-  <a href="https://github.com/ZJoker10/ZJoker10/actions/workflows/update-readme.yml">
-    <img src="https://github.com/ZJoker10/ZJoker10/actions/workflows/update-readme.yml/badge.svg" alt="Update profile README workflow status" />
-  </a>
-</p>
-
 ---
 
 ## Featured builds
 
-<details>
-<summary><b>🩺 ROS 2 Demo Doctor</b> — bounded, read-only preflight for ROS 2 graphs</summary>
-
-Reads one strict versioned YAML checklist and checks an expected node, a state topic (optionally
-requiring fresh samples), and an optional action server, then writes a deterministic scrubbed
-receipt in Markdown, JSON, or JUnit XML. Runs inside a loopback-only bubblewrap namespace with a
-fail-closed isolation preflight; never publishes, calls services, sends action goals, changes
-parameters, or touches processes. Exit codes: `0` pass · `1` unmet checks · `2` invalid/unevaluable.
-
-`Python` · `ROS 2 Jazzy` · `bubblewrap` · 47 unit tests · 14/14 acceptance checks (with MuJoCo)
-
-[Repository](https://github.com/ZJoker10/ros2-demo-doctor) · [v0.2.0 release](https://github.com/ZJoker10/ros2-demo-doctor/releases/tag/v0.2.0) · [Design & threat model](https://github.com/ZJoker10/ros2-demo-doctor/blob/main/docs/DESIGN.md)
-
-[![CI](https://github.com/ZJoker10/ros2-demo-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/ZJoker10/ros2-demo-doctor/actions/workflows/ci.yml)
-
-</details>
-
-<details>
-<summary><b>🛰️ Remote Sensing Segmentation</b> — buildings and water from aerial imagery, locally</summary>
+<details open>
+<summary><b>🛰️ Remote Sensing Segmentation: 0.884 IoU on WHU</b></summary>
 
 PyTorch semantic segmentation pipeline with tiled 512 px inference and a local drag-and-drop
 upload app. A ResNet34 U-Net reaches **0.8841 test IoU** (0.9385 F1) on WHU buildings; a two-head
@@ -112,12 +91,49 @@ runs locally; no images leave the machine.
 
 </details>
 
+<details open>
+<summary><b>🩺 ROS 2 Demo Doctor: 14/14 acceptance checks · 47 unit tests</b></summary>
+
+Reads one strict versioned YAML checklist and checks an expected node, a state topic (optionally
+requiring fresh samples), and an optional action server, then writes a deterministic scrubbed
+receipt in Markdown, JSON, or JUnit XML. Runs inside a loopback-only bubblewrap namespace with a
+fail-closed isolation preflight; never publishes, calls services, sends action goals, changes
+parameters, or touches processes. Exit codes: `0` pass · `1` unmet checks · `2` invalid/unevaluable.
+
+`Python` · `ROS 2 Jazzy` · `bubblewrap` · 47 unit tests · 14/14 acceptance checks (with MuJoCo)
+
+[Repository](https://github.com/ZJoker10/ros2-demo-doctor) · [v0.2.0 release](https://github.com/ZJoker10/ros2-demo-doctor/releases/tag/v0.2.0) · [Design & threat model](https://github.com/ZJoker10/ros2-demo-doctor/blob/main/docs/DESIGN.md) · [CI](https://github.com/ZJoker10/ros2-demo-doctor/actions/workflows/ci.yml)
+
+</details>
+
 <details>
-<summary><b>🌍 Satellite Building Segmentation</b> — SatMAE++ ViT-L + SwinUNet, 0.8083 test IoU</summary>
+<summary><b>🚚 FleetOps: 3-service telemetry stack · 99.57% anomaly F1</b></summary>
+
+A three-repository robot-fleet telemetry and operations suite:
+
+- **[fleetops-backend](https://github.com/ZJoker10/fleetops-backend)** — Java 21 + Spring Boot API
+  with REST and MQTT telemetry ingestion, alert rules, SSE live events, JWT RBAC, PostgreSQL and
+  Prometheus metrics.
+- **[fleetops-inference](https://github.com/ZJoker10/fleetops-inference)** — FastAPI + ONNX Runtime
+  microservice for anomaly detection and Remaining Useful Life estimation, with scripted
+  float32-vs-int8 quantisation benchmarks (99.57% anomaly F1 on a deterministic 1,200-sample
+  held-out synthetic test split).
+- **[fleetops-infra](https://github.com/ZJoker10/fleetops-infra)** — Docker Compose + Ansible
+  stack with a Caddy TLS edge, Prometheus/Grafana/Loki observability, backups and tested restore
+  drills.
+
+`Java 21` · `Spring Boot` · `FastAPI` · `ONNX Runtime` · `PostgreSQL` · `MQTT` · `Docker Compose` · `Ansible` · `Prometheus` · `Grafana` · `Loki`
+
+</details>
+
+<details>
+<summary><b>🌍 Satellite Building Segmentation: 0.8083 test IoU on WHU</b></summary>
 
 Hybrid SatMAE++ ViT-L encoder and SwinUNet decoder for building footprint extraction, with SAM
 pseudo-labels and optional GNN topology refinement. **0.8083 test IoU on WHU** with a multi-scale
-decoder that upsamples from 16×16 back to 256×256 with encoder skip connections.
+decoder that upsamples from 16×16 back to 256×256 with encoder skip connections. A separate
+notebook experiment from the production pipeline above — the two metrics come from different
+models, codebases and aggregations.
 
 `Jupyter Notebook` · `PyTorch` · `SatMAE++` · `SwinUNet`
 
@@ -126,7 +142,7 @@ decoder that upsamples from 16×16 back to 256×256 with encoder skip connection
 </details>
 
 <details>
-<summary><b>🤖 Trajectory Control for ROS 2</b> — five motion planners in one composable node</summary>
+<summary><b>🤖 Trajectory Control for ROS 2: 5 motion planners at 100 Hz</b></summary>
 
 C++ / ROS 2 Jazzy package with trapezoidal, cubic, quintic, 7-phase S-curve and multi-segment
 planners sharing one base class, published at 100 Hz on `/joint_command` alongside full kinematic
@@ -140,7 +156,7 @@ GitHub Actions CI.
 </details>
 
 <details>
-<summary><b>📉 Learned Tracking</b> — when classical control fails confidently</summary>
+<summary><b>📉 Learned Tracking: 7× RMSE reduction, erased by a 2 kg payload</b></summary>
 
 Benchmarks five analytic motion profiles against PD, computed-torque and time-varying LQR on a
 MuJoCo planar two-link arm. With a correct model, computed torque and LQR cut RMSE about 7× versus
@@ -155,7 +171,7 @@ learned residual policy.
 </details>
 
 <details>
-<summary><b>🦾 RoboRehab Exoskeleton</b> — safety-first 1 kHz control from repurposed window motors</summary>
+<summary><b>🦾 RoboRehab Exoskeleton: deterministic 1 kHz safety-first control</b></summary>
 
 Real-time C++ control system for an affordable upper-limb rehabilitation exoskeleton built from
 car window motors: deterministic 1 kHz loop, impedance and admittance control, E-stop, watchdog,
@@ -169,7 +185,7 @@ telemetry. Safety is engineered into the control loop and tests, not just the do
 </details>
 
 <details>
-<summary><b>🧠 Explainable MoE Inverse Kinematics</b> — 1.39 rad RMSE with interpretable routing</summary>
+<summary><b>🧠 Explainable MoE Inverse Kinematics: 1.39 rad RMSE with interpretable routing</b></summary>
 
 Mixture-of-experts inverse kinematics for the PUMA 560: four MLP experts, hard top-1 routing via
 a straight-through estimator, k-means geometric initialization and an oracle auxiliary loss. It
@@ -200,6 +216,10 @@ ships an interactive portfolio with a 2D gating slice viewer.
 
 ## Live from GitHub
 
+<p align="center">
+  <img src="assets/stats-card.svg" alt="Zeyad's GitHub stats card: public repositories, contributions, active days and top languages by project" width="860" />
+</p>
+
 ### Recently active repositories
 
 <!-- AUTO:REPOS:START -->
@@ -216,7 +236,7 @@ ships an interactive portfolio with a 2D gating slice viewer.
 ### Recent public activity
 
 <!-- AUTO:ACTIVITY:START -->
-- **2026-12-19** · Pushed to [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io)
+- **2026-12-20** · Pushed to [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io)
 - **2026-12-19** · Created branch `main` in [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io)
 - **2026-12-18** · Pushed to [fleetops-infra](https://github.com/ZJoker10/fleetops-infra)
 - **2026-12-18** · Pushed to [ros2-demo-doctor](https://github.com/ZJoker10/ros2-demo-doctor)
@@ -227,53 +247,37 @@ ships an interactive portfolio with a 2D gating slice viewer.
   <sub>Auto-refreshed daily and on workflow changes by
   <a href="https://github.com/ZJoker10/ZJoker10/actions/workflows/update-readme.yml">GitHub Actions</a>.
   <a href="https://github.com/ZJoker10?tab=repositories">See all repositories →</a></sub>
+  <br/>
+  <a href="https://github.com/ZJoker10/ZJoker10/actions/workflows/update-readme.yml"><img src="https://github.com/ZJoker10/ZJoker10/actions/workflows/update-readme.yml/badge.svg" alt="Update profile README workflow status" /></a>
 </p>
 
 ---
 
 ## Stack
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-FF6B6B?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C++-00F7FF?style=for-the-badge&logo=c%2B%2B&logoColor=black" alt="C++" />
-  <img src="https://img.shields.io/badge/Go-FFD93D?style=for-the-badge&logo=go&logoColor=black" alt="Go" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/GLSL-5586A4?style=for-the-badge&logo=opengl&logoColor=white" alt="GLSL" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/ROS_2-6F2DA8?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2" />
-  <img src="https://img.shields.io/badge/MuJoCo-FF6B6B?style=for-the-badge&logoColor=white" alt="MuJoCo" />
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/OpenCV-00F7FF?style=for-the-badge&logo=opencv&logoColor=black" alt="OpenCV" />
-  <img src="https://img.shields.io/badge/NumPy-FFD93D?style=for-the-badge&logo=numpy&logoColor=black" alt="NumPy" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Three.js-FFD93D?style=for-the-badge&logo=threedotjs&logoColor=black" alt="Three.js" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-</p>
+- **Languages:** Python · C++ · Java · JavaScript · GLSL
+- **Robotics & simulation:** ROS 2 Jazzy · MuJoCo · OpenCV · NumPy
+- **ML & serving:** PyTorch · FastAPI · ONNX Runtime
+- **Infrastructure:** Docker Compose · Ansible · PostgreSQL · MQTT · Caddy · Prometheus · Grafana · Loki · GitHub Actions
 
 ---
 
 ## Connect
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/zeyadkandil/">
-    <img src="https://img.shields.io/badge/LinkedIn-00F7FF?style=for-the-badge&logo=linkedin&logoColor=black" alt="LinkedIn" />
-  </a>
-  <a href="https://github.com/ZJoker10">
-    <img src="https://img.shields.io/badge/GitHub-FF6B6B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="https://github.com/ZJoker10/ros2-demo-doctor">
-    <img src="https://img.shields.io/badge/ROS_2_Demo_Doctor-FFD93D?style=for-the-badge&logo=ros&logoColor=black" alt="ROS 2 Demo Doctor" />
-  </a>
+  <a href="https://www.linkedin.com/in/zeyadkandil/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://github.com/ZJoker10">GitHub</a> &nbsp;·&nbsp;
+  <a href="https://zjoker10.github.io">Portfolio</a> &nbsp;·&nbsp;
+  <a href="https://zjoker10.github.io/cv/">CV — Fast view</a> &nbsp;·&nbsp;
+  Email: <code>[EMAIL_HERE]</code>
+</p>
+
+---
+
+<p align="center">
+  <img src="assets/today.svg" alt="Today's Lissajous glyph, last-7-day contribution counts and derived parameters, labeled with the current frame date" width="860" />
 </p>
 
 <p align="center">
-  <sub><i>"The best way to predict the future is to build it." — probably some robot</i></sub>
-  <br/>
-  <img src="https://komarev.com/ghpvc/?username=ZJoker10&style=flat-square&color=00F7FF" alt="Profile views" />
+  <sub>Every visual is generated deterministically by committed Python scripts. No third-party stats service.</sub>
 </p>
