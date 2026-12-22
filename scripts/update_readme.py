@@ -19,6 +19,30 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from theme import (
+    AMBER,
+    BG_DEEP,
+    BG_INSET,
+    BG_PANEL,
+    BORDER,
+    CYAN,
+    CYAN_DIM,
+    DIM,
+    FAINT,
+    GREEN,
+    GRID,
+    LANG_COLORS,
+    MONO,
+    MUTED,
+    PALETTE,
+    REDUCED_MOTION_CSS,
+    TEXT,
+    mix,
+    panel_background,
+    shared_defs,
+    svg_open,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 ASSETS = ROOT / "assets"
@@ -28,24 +52,6 @@ API = "https://api.github.com"
 EXCLUDED_REPOS = {"ZJoker10", "Test_Repo"}
 MAX_RECENT_REPOS = 6
 MAX_ACTIVITY_ITEMS = 5
-
-SANS = "Segoe UI, Helvetica Neue, Arial, sans-serif"
-MONO = "SFMono-Regular, Consolas, DejaVu Sans Mono, monospace"
-
-PALETTE = ["#00F7FF", "#FF6B6B", "#FFD93D", "#BB86FC", "#3FB950", "#FF9E64"]
-LANG_COLORS = {
-    "Python": "#00F7FF",
-    "Jupyter Notebook": "#FFD93D",
-    "C++": "#FF6B6B",
-    "JavaScript": "#F7DF1E",
-    "HTML": "#BB86FC",
-    "Shell": "#3FB950",
-    "CMake": "#8B949E",
-    "CSS": "#58A6FF",
-    "C": "#A8B9CC",
-    "Makefile": "#FF9E64",
-}
-HEAT_COLORS = ["#161B22", "#083D4D", "#0B6B82", "#00A9C2", "#00F7FF"]
 
 
 def _fetch_json(url: str, token: str, payload: dict | None = None):
@@ -305,156 +311,158 @@ def render_stats_svg(
     project_total = sum(language_counts.values()) or 1
 
     parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" '
-        f'aria-label="GitHub stats for {escape(USERNAME)}">',
-        "<defs>",
-        '  <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">',
-        '    <stop offset="0" stop-color="#00F7FF"/>',
-        '    <stop offset="1" stop-color="#FF6B6B"/>',
-        "  </linearGradient>",
-        "</defs>",
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" '
-        'fill="#0D1117" stroke="#30363D" stroke-width="2"/>',
-        '<rect x="30" y="30" width="5" height="40" rx="2.5" fill="url(#accent)"/>',
-        f'<text x="50" y="50" font-family="{SANS}" font-size="25" font-weight="800" '
-        'fill="#FFFFFF" letter-spacing="1">ZEYAD KANDIL</text>',
-        f'<text x="50" y="69" font-family="{SANS}" font-size="12.5" fill="#8B949E">'
+        svg_open(width, height, f"GitHub stats for {escape(USERNAME)}"),
+        "<style>",
+        REDUCED_MOTION_CSS,
+        "</style>",
+        *shared_defs(width, height),
+        *panel_background(width, height),
+        f'<line x1="42" y1="24" x2="42" y2="66" stroke="{CYAN}" stroke-width="3" '
+        'stroke-linecap="round"/>',
+        f'<text x="56" y="47" font-family="{MONO}" font-size="22" font-weight="700" '
+        f'fill="{TEXT}" letter-spacing="1.2">ZEYAD KANDIL</text>',
+        f'<text x="56" y="65" font-family="{MONO}" font-size="10.5" fill="{MUTED}">'
         "AI &amp; Robotics Engineer · last 12 months of GitHub activity</text>",
     ]
 
     if latest_release:
         _, repo_name, tag = latest_release
         parts.append(
-            f'<text x="{width - 30}" y="48" text-anchor="end" font-family="{SANS}" '
-            f'font-size="12" font-weight="700" fill="#FFD93D" letter-spacing="0.8">'
+            f'<text x="{width - 30}" y="46" text-anchor="end" font-family="{MONO}" '
+            f'font-size="10" font-weight="700" fill="{AMBER}" letter-spacing="0.8">'
             f"LATEST RELEASE · {escape(_truncate(tag, 28))}</text>"
         )
         parts.append(
-            f'<text x="{width - 30}" y="66" text-anchor="end" font-family="{SANS}" '
-            f'font-size="11" fill="#8B949E">{escape(_truncate(repo_name, 30))}</text>'
+            f'<text x="{width - 30}" y="64" text-anchor="end" font-family="{MONO}" '
+            f'font-size="10" fill="{MUTED}">{escape(_truncate(repo_name, 30))}</text>'
         )
     else:
         parts.append(
-            f'<text x="{width - 30}" y="48" text-anchor="end" font-family="{SANS}" '
-            'font-size="11" font-weight="700" fill="#8B949E" letter-spacing="0.8">'
+            f'<text x="{width - 30}" y="46" text-anchor="end" font-family="{MONO}" '
+            f'font-size="10" font-weight="700" fill="{MUTED}" letter-spacing="0.8">'
             "AUTO-REFRESHED</text>"
         )
         parts.append(
-            f'<text x="{width - 30}" y="66" text-anchor="end" font-family="{SANS}" '
-            'font-size="11" fill="#8B949E">via GitHub Actions</text>'
+            f'<text x="{width - 30}" y="64" text-anchor="end" font-family="{MONO}" '
+            f'font-size="10" fill="{MUTED}">via GitHub Actions</text>'
         )
 
     parts.append(
-        f'<line x1="30" y1="88" x2="{width - 30}" y2="88" stroke="#21262D" stroke-width="1"/>'
+        f'<line x1="28" y1="84" x2="{width - 28}" y2="84" stroke="{GRID}" stroke-width="1"/>'
     )
 
     stats = [
-        (_human_number(public_repos), "PUBLIC REPOS", "#00F7FF"),
-        (_human_number(total), "CONTRIBUTIONS", "#FF6B6B"),
-        (_human_number(active_days), "ACTIVE DAYS", "#FFD93D"),
+        (_human_number(public_repos), "PUBLIC REPOS", CYAN),
+        (_human_number(total), "CONTRIBUTIONS", AMBER),
+        (_human_number(active_days), "ACTIVE DAYS", GREEN),
     ]
     for index, (value, label, color) in enumerate(stats):
-        x = 32 + index * 152
+        x = 42 + index * 138
         parts.append(
-            f'<text x="{x}" y="148" font-family="{SANS}" font-size="38" font-weight="800" '
+            f'<text x="{x}" y="142" font-family="{MONO}" font-size="32" font-weight="700" '
             f'fill="{color}">{escape(value)}</text>'
         )
         parts.append(
-            f'<text x="{x}" y="170" font-family="{SANS}" font-size="10" font-weight="700" '
-            f'fill="#8B949E" letter-spacing="1">{escape(label)}</text>'
+            f'<text x="{x}" y="163" font-family="{MONO}" font-size="9.5" font-weight="700" '
+            f'fill="{MUTED}" letter-spacing="1">{escape(label)}</text>'
         )
 
     parts.append(
-        '<line x1="496" y1="104" x2="496" y2="228" stroke="#21262D" stroke-width="1"/>'
+        f'<line x1="458" y1="100" x2="458" y2="224" stroke="{GRID}" stroke-width="1"/>'
     )
     parts.append(
-        f'<text x="524" y="112" font-family="{SANS}" font-size="10" font-weight="700" '
-        'fill="#00F7FF" letter-spacing="1.2">TOP LANGUAGES · BY PROJECT</text>'
+        f'<text x="482" y="110" font-family="{MONO}" font-size="9.5" font-weight="700" '
+        f'fill="{CYAN}" letter-spacing="1.2">TOP LANGUAGES · BY PROJECT</text>'
     )
 
     if ranked:
         for index, (language, project_count) in enumerate(ranked):
             share = project_count / project_total
-            bar_width = max(3.0, (width - 30 - 524) * share)
+            bar_width = max(3.0, (width - 30 - 482) * share)
             color = LANG_COLORS.get(language, PALETTE[index % len(PALETTE)])
-            label_y = 136 + index * 25
+            label_y = 132 + index * 24
             bar_y = label_y + 5
             parts.append(
-                f'<text x="524" y="{label_y}" font-family="{SANS}" font-size="11.5" '
-                f'fill="#E6EDF3">{escape(_truncate(language, 22))}</text>'
+                f'<text x="482" y="{label_y}" font-family="{MONO}" font-size="11" '
+                f'fill="{TEXT}">{escape(_truncate(language, 22))}</text>'
             )
             noun = "repo" if project_count == 1 else "repos"
             parts.append(
-                f'<text x="{width - 30}" y="{label_y}" text-anchor="end" font-family="{SANS}" '
-                f'font-size="10.5" fill="#8B949E">{project_count} {noun}</text>'
+                f'<text x="{width - 30}" y="{label_y}" text-anchor="end" font-family="{MONO}" '
+                f'font-size="10" fill="{MUTED}">{project_count} {noun}</text>'
             )
             parts.append(
-                f'<rect x="524" y="{bar_y}" width="{width - 30 - 524}" height="7" rx="3.5" '
-                'fill="#161B22"/>'
+                f'<rect x="482" y="{bar_y}" width="{width - 30 - 482}" height="6" rx="3" '
+                f'fill="{BG_DEEP}" stroke="{GRID}" stroke-width="0.8"/>'
             )
             parts.append(
-                f'<rect x="524" y="{bar_y}" width="{bar_width:.1f}" height="7" rx="3.5" '
+                f'<rect x="482" y="{bar_y}" width="{bar_width:.1f}" height="6" rx="3" '
                 f'fill="{color}"/>'
             )
     else:
         parts.append(
-            f'<text x="524" y="140" font-family="{SANS}" font-size="11.5" fill="#8B949E">'
+            f'<text x="482" y="138" font-family="{MONO}" font-size="11" fill="{MUTED}">'
             "No language data yet</text>"
         )
 
     parts.append(
-        f'<text x="30" y="{height - 20}" font-family="{MONO}" font-size="10.5" '
-        f'fill="#8B949E">github.com/{escape(USERNAME)}</text>'
+        f'<text x="30" y="{height - 20}" font-family="{MONO}" font-size="9.5" '
+        f'fill="{FAINT}">github.com/{escape(USERNAME)}</text>'
     )
     parts.append(
         f'<text x="{width - 30}" y="{height - 20}" text-anchor="end" font-family="{MONO}" '
-        'font-size="10.5" fill="#8B949E">auto-generated from GitHub API</text>'
+        f'font-size="9.5" fill="{FAINT}">auto-generated from GitHub API</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
-def _heat_level(count: int, max_count: int) -> int:
-    if count <= 0:
-        return 0
-    if max_count <= 1:
-        return 4
-    ratio = count / max_count
-    if ratio <= 0.25:
-        return 1
-    if ratio <= 0.5:
-        return 2
-    if ratio <= 0.75:
-        return 3
-    return 4
-
-
-def render_contributions_svg(contributions: dict) -> str:
-    width, height = 856, 236
+def render_contributions_skyline_svg(contributions: dict) -> str:
+    """Render the contribution calendar as an isometric 3D bar skyline."""
+    width, height = 860, 480
     total = int(contributions["total"])
     weeks = contributions["weeks"]
     days = contributions["days"]
     active_days = sum(1 for day in days if day["count"] > 0)
     max_count = max((day["count"] for day in days), default=0)
 
-    grid_x, grid_y = 56, 100
-    pitch = 14
+    dx, dy = 11.8, 2.75
+    ox, oy = 158.6, 286.0
+    half_w, half_h = 5.4, 2.7
+    max_bar = 46.0
+
     parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" '
-        f'aria-label="GitHub contribution calendar for {escape(USERNAME)}">',
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" '
-        'fill="#0D1117" stroke="#30363D" stroke-width="2"/>',
-        f'<text x="32" y="36" font-family="{SANS}" font-size="10" font-weight="700" '
-        'fill="#00F7FF" letter-spacing="1.6">CONTRIBUTION PULSE · LAST 12 MONTHS</text>',
-        f'<text x="32" y="65" font-family="{SANS}" font-size="23" font-weight="800" '
-        f'fill="#FFFFFF">{_human_number(total)} contributions '
-        f'<tspan font-size="13" font-weight="500" fill="#8B949E">· '
+        svg_open(
+            width,
+            height,
+            f"Isometric 3D skyline of {USERNAME}'s GitHub contributions over the last 12 months",
+        ),
+        "<style>",
+        REDUCED_MOTION_CSS,
+        "</style>",
+        *shared_defs(width, height),
+        "<defs>",
+        f'  <clipPath id="skyClip"><rect x="28" y="82" width="804" height="372"/></clipPath>',
+        '  <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">',
+        f'    <stop offset="0" stop-color="{CYAN}" stop-opacity="0"/>',
+        f'    <stop offset="0.5" stop-color="{TEXT}" stop-opacity="0.20"/>',
+        f'    <stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>',
+        "  </linearGradient>",
+        "</defs>",
+        *panel_background(width, height),
+        f'<text x="32" y="34" font-family="{MONO}" font-size="9.5" fill="{CYAN}" '
+        'letter-spacing="1.5">CONTRIBUTION SKYLINE · LAST 12 MONTHS</text>',
+        f'<text x="828" y="34" text-anchor="end" font-family="{MONO}" font-size="9.5" '
+        f'fill="{MUTED}">ISOMETRIC · UTC CALENDAR DAYS</text>',
+        f'<text x="828" y="56" text-anchor="end" font-family="{MONO}" font-size="9" '
+        f'fill="{FAINT}">bar height = contributions / day</text>',
+        f'<text x="32" y="65" font-family="{MONO}" font-size="22" font-weight="700" '
+        f'fill="{TEXT}">{_human_number(total)} contributions '
+        f'<tspan font-size="12.5" font-weight="400" fill="{MUTED}">· '
         f"{_human_number(active_days)} active days</tspan></text>",
     ]
 
-    # Month labels aligned with the first week of each month.
+    # Month labels along the upper ridge of the isometric grid.
     previous_month = None
     last_label_x = -999
     for week_index, week in enumerate(weeks):
@@ -464,60 +472,113 @@ def render_contributions_svg(contributions: dict) -> str:
         if not month:
             continue
         if month != previous_month:
-            x = grid_x + week_index * pitch
-            if x - last_label_x >= 40:
+            x = ox + week_index * dx
+            if x - last_label_x >= 34:
                 year, month_number = month.split("-")
                 label = calendar.month_abbr[int(month_number)]
+                y = oy + week_index * dy - max_bar - 12
                 parts.append(
-                    f'<text x="{x}" y="91" font-family="{SANS}" font-size="10" '
-                    f'fill="#8B949E">{escape(label)}</text>'
+                    f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" '
+                    f'font-family="{MONO}" font-size="8.5" fill="{MUTED}">{escape(label)}</text>'
                 )
                 last_label_x = x
         previous_month = month
 
-    for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        y = grid_y + weekday * pitch + 9.5
-        parts.append(
-            f'<text x="{grid_x - 8}" y="{y:.1f}" text-anchor="end" font-family="{SANS}" '
-            f'font-size="9.5" fill="#8B949E">{label}</text>'
-        )
-
+    # Draw back-to-front so nearer bars occlude farther flat tiles.
+    cells: list[tuple[int, int, int, int, int]] = []
     for week_index, week in enumerate(weeks):
         for day in week:
-            x = grid_x + week_index * pitch
-            y = grid_y + day["weekday"] * pitch
-            level = _heat_level(day["count"], max_count)
-            fill = HEAT_COLORS[level]
-            stroke = (
-                ' stroke="#21262D" stroke-width="0.6"' if level == 0 else ""
-            )
-            noun = "contribution" if day["count"] == 1 else "contributions"
-            parts.append(
-                f'<rect x="{x}" y="{y}" width="11" height="11" rx="2.5" fill="{fill}"{stroke}>'
-                f'<title>{escape(day["date"])}: {day["count"]} {noun}</title></rect>'
-            )
+            count = int(day["count"])
+            weekday = int(day["weekday"])
+            cells.append((week_index + weekday, week_index, weekday, count, day.get("date", "")))
+    cells.sort(key=lambda item: (item[0], item[1]))
 
-    # Legend: Less -> More.
-    legend_y = 216
-    less_x = width - 166
-    cells_x = less_x + 32
-    more_x = cells_x + 5 * pitch + 4
-    parts.append(
-        f'<text x="{less_x}" y="{legend_y}" font-family="{SANS}" font-size="10" '
-        'fill="#8B949E">Less</text>'
-    )
-    for level, color in enumerate(HEAT_COLORS):
+    parts.append('<g clip-path="url(#skyClip)">')
+    for _, week_index, weekday, count, date in cells:
+        base_x = ox + (week_index - weekday) * dx
+        base_y = oy + (week_index + weekday) * dy
+        noun = "contribution" if count == 1 else "contributions"
+        if count <= 0:
+            points = (
+                f"{base_x:.1f},{base_y - half_h:.1f} {base_x + half_w:.1f},{base_y:.1f} "
+                f"{base_x:.1f},{base_y + half_h:.1f} {base_x - half_w:.1f},{base_y:.1f}"
+            )
+            parts.append(
+                f'<g><title>{escape(date)}: 0 {noun}</title>'
+                f'<polygon points="{points}" fill="{BG_INSET}" stroke="{GRID}" '
+                'stroke-width="0.7"/></g>'
+            )
+            continue
+
+        ratio = count / max_count if max_count > 0 else 1.0
+        bar_h = 3.5 + ratio * max_bar
+        color = mix(CYAN, AMBER, ratio)
+        top_fill = mix(color, TEXT, 0.22)
+        left_fill = mix(color, BG_DEEP, 0.34)
+        right_fill = mix(color, BG_DEEP, 0.58)
+        top = (
+            f"{base_x:.1f},{base_y - bar_h - half_h:.1f} "
+            f"{base_x + half_w:.1f},{base_y - bar_h:.1f} "
+            f"{base_x:.1f},{base_y - bar_h + half_h:.1f} "
+            f"{base_x - half_w:.1f},{base_y - bar_h:.1f}"
+        )
+        left = (
+            f"{base_x - half_w:.1f},{base_y - bar_h:.1f} "
+            f"{base_x:.1f},{base_y - bar_h + half_h:.1f} "
+            f"{base_x:.1f},{base_y + half_h:.1f} "
+            f"{base_x - half_w:.1f},{base_y:.1f}"
+        )
+        right = (
+            f"{base_x:.1f},{base_y - bar_h + half_h:.1f} "
+            f"{base_x + half_w:.1f},{base_y - bar_h:.1f} "
+            f"{base_x + half_w:.1f},{base_y:.1f} "
+            f"{base_x:.1f},{base_y + half_h:.1f}"
+        )
         parts.append(
-            f'<rect x="{cells_x + level * pitch}" y="{legend_y - 10}" width="11" height="11" '
-            f'rx="2.5" fill="{color}"/>'
+            f'<g><title>{escape(date)}: {count} {noun}</title>'
+            f'<polygon points="{left}" fill="{left_fill}"/>'
+            f'<polygon points="{right}" fill="{right_fill}"/>'
+            f'<polygon points="{top}" fill="{top_fill}" stroke="{mix(color, TEXT, 0.35)}" '
+            'stroke-width="0.4"/></g>'
+        )
+    parts.append("</g>")
+
+    # Slow diagonal light sweep across the skyline (hidden for reduced motion).
+    parts.extend(
+        [
+            '<g clip-path="url(#skyClip)">',
+            '  <g class="motion-only" transform="skewX(-18)">',
+            '    <rect x="-120" y="60" width="130" height="430" fill="url(#sweepGrad)">',
+            '      <animateTransform attributeName="transform" type="translate" '
+            'values="-260 0; 1180 0" dur="11s" repeatCount="indefinite"/>',
+            "    </rect>",
+            "  </g>",
+            "</g>",
+        ]
+    )
+
+    # Legend: flat tile plus cyan -> amber intensity ramp.
+    legend_y = 466
+    parts.append(
+        f'<text x="32" y="{legend_y}" font-family="{MONO}" font-size="9.5" '
+        f'fill="{FAINT}">UTC calendar days · GitHub GraphQL API</text>'
+    )
+    legend_x = width - 156
+    parts.append(
+        f'<text x="{legend_x}" y="{legend_y}" font-family="{MONO}" font-size="9.5" '
+        f'fill="{MUTED}">0</text>'
+    )
+    for index in range(5):
+        t = index / 4
+        fill = BG_INSET if index == 0 else mix(CYAN, AMBER, t)
+        x = legend_x + 14 + index * 17
+        parts.append(
+            f'<rect x="{x}" y="{legend_y - 9}" width="11" height="11" rx="2" '
+            f'fill="{fill}" stroke="{GRID}" stroke-width="0.7"/>'
         )
     parts.append(
-        f'<text x="{more_x}" y="{legend_y}" font-family="{SANS}" font-size="10" '
-        'fill="#8B949E">More</text>'
-    )
-    parts.append(
-        f'<text x="32" y="{legend_y}" font-family="{MONO}" font-size="10" fill="#8B949E">'
-        "UTC calendar days · GitHub GraphQL API</text>"
+        f'<text x="{legend_x + 102}" y="{legend_y}" font-family="{MONO}" font-size="9.5" '
+        f'fill="{MUTED}">{_human_number(max_count)}</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
@@ -557,7 +618,9 @@ def main() -> int:
                 data["languages"],
                 data["latest_release"],
             ),
-            ASSETS / "contributions.svg": render_contributions_svg(data["contributions"]),
+            ASSETS / "contributions-skyline.svg": render_contributions_skyline_svg(
+                data["contributions"]
+            ),
         }
     except Exception as exc:  # noqa: BLE001 - surface a clear failure for CI logs
         print(f"error: {exc}", file=sys.stderr)

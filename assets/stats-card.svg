@@ -1,41 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="262" viewBox="0 0 860 262" role="img" aria-label="GitHub stats for ZJoker10">
+<style>
+@media (prefers-reduced-motion: reduce) {
+  .motion-only, .smil-only { display: none !important; }
+  .reduced-static { display: inline !important; }
+  .css-anim { animation: none !important; }
+}
+</style>
 <defs>
-  <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#00F7FF"/>
-    <stop offset="1" stop-color="#FF6B6B"/>
+  <radialGradient id="panelGlow" cx="0.2" cy="0.1" r="0.9">
+    <stop offset="0" stop-color="#111827"/>
+    <stop offset="0.7" stop-color="#0b0f14"/>
+    <stop offset="1" stop-color="#0b0f14"/>
+  </radialGradient>
+  <linearGradient id="cyanAmber" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#00f7ff"/>
+    <stop offset="1" stop-color="#ffb454"/>
   </linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="#182331" stroke-width="1" opacity="0.65"/>
+  </pattern>
+  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.4" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
 </defs>
-<rect x="1" y="1" width="858" height="260" rx="18" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
-<rect x="30" y="30" width="5" height="40" rx="2.5" fill="url(#accent)"/>
-<text x="50" y="50" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF" letter-spacing="1">ZEYAD KANDIL</text>
-<text x="50" y="69" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#8B949E">AI &amp; Robotics Engineer · last 12 months of GitHub activity</text>
-<text x="830" y="48" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFD93D" letter-spacing="0.8">LATEST RELEASE · v0.2.0</text>
-<text x="830" y="66" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#8B949E">ros2-demo-doctor</text>
-<line x1="30" y1="88" x2="830" y2="88" stroke="#21262D" stroke-width="1"/>
-<text x="32" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#00F7FF">23</text>
-<text x="32" y="170" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#8B949E" letter-spacing="1">PUBLIC REPOS</text>
-<text x="184" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#FF6B6B">182</text>
-<text x="184" y="170" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#8B949E" letter-spacing="1">CONTRIBUTIONS</text>
-<text x="336" y="148" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="800" fill="#FFD93D">29</text>
-<text x="336" y="170" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#8B949E" letter-spacing="1">ACTIVE DAYS</text>
-<line x1="496" y1="104" x2="496" y2="228" stroke="#21262D" stroke-width="1"/>
-<text x="524" y="112" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#00F7FF" letter-spacing="1.2">TOP LANGUAGES · BY PROJECT</text>
-<text x="524" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#E6EDF3">Python</text>
-<text x="830" y="136" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#8B949E">9 repos</text>
-<rect x="524" y="141" width="306" height="7" rx="3.5" fill="#161B22"/>
-<rect x="524" y="141" width="137.7" height="7" rx="3.5" fill="#00F7FF"/>
-<text x="524" y="161" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#E6EDF3">C++</text>
-<text x="830" y="161" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#8B949E">4 repos</text>
-<rect x="524" y="166" width="306" height="7" rx="3.5" fill="#161B22"/>
-<rect x="524" y="166" width="61.2" height="7" rx="3.5" fill="#FF6B6B"/>
-<text x="524" y="186" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#E6EDF3">JavaScript</text>
-<text x="830" y="186" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#8B949E">3 repos</text>
-<rect x="524" y="191" width="306" height="7" rx="3.5" fill="#161B22"/>
-<rect x="524" y="191" width="45.9" height="7" rx="3.5" fill="#F7DF1E"/>
-<text x="524" y="211" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#E6EDF3">HTML</text>
-<text x="830" y="211" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#8B949E">1 repo</text>
-<rect x="524" y="216" width="306" height="7" rx="3.5" fill="#161B22"/>
-<rect x="524" y="216" width="15.3" height="7" rx="3.5" fill="#BB86FC"/>
-<text x="30" y="242" font-family="SFMono-Regular, Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#8B949E">github.com/ZJoker10</text>
-<text x="830" y="242" text-anchor="end" font-family="SFMono-Regular, Consolas, DejaVu Sans Mono, monospace" font-size="10.5" fill="#8B949E">auto-generated from GitHub API</text>
+<rect x="1" y="1" width="858" height="260" rx="14" fill="#0b0f14" stroke="#243244" stroke-width="1"/>
+<rect x="8" y="8" width="844" height="246" rx="8" fill="url(#panelGlow)" stroke="#182331" stroke-width="1"/>
+<line x1="42" y1="24" x2="42" y2="66" stroke="#00f7ff" stroke-width="3" stroke-linecap="round"/>
+<text x="56" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#e6edf3" letter-spacing="1.2">ZEYAD KANDIL</text>
+<text x="56" y="65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#8b9bb0">AI &amp; Robotics Engineer · last 12 months of GitHub activity</text>
+<text x="830" y="46" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#ffb454" letter-spacing="0.8">LATEST RELEASE · v0.2.0</text>
+<text x="830" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8b9bb0">ros2-demo-doctor</text>
+<line x1="28" y1="84" x2="832" y2="84" stroke="#182331" stroke-width="1"/>
+<text x="42" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="32" font-weight="700" fill="#00f7ff">23</text>
+<text x="42" y="163" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#8b9bb0" letter-spacing="1">PUBLIC REPOS</text>
+<text x="180" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="32" font-weight="700" fill="#ffb454">195</text>
+<text x="180" y="163" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#8b9bb0" letter-spacing="1">CONTRIBUTIONS</text>
+<text x="318" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="32" font-weight="700" fill="#3fb950">30</text>
+<text x="318" y="163" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#8b9bb0" letter-spacing="1">ACTIVE DAYS</text>
+<line x1="458" y1="100" x2="458" y2="224" stroke="#182331" stroke-width="1"/>
+<text x="482" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#00f7ff" letter-spacing="1.2">TOP LANGUAGES · BY PROJECT</text>
+<text x="482" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">Python</text>
+<text x="830" y="132" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8b9bb0">9 repos</text>
+<rect x="482" y="137" width="348" height="6" rx="3" fill="#0b0f14" stroke="#182331" stroke-width="0.8"/>
+<rect x="482" y="137" width="156.6" height="6" rx="3" fill="#00f7ff"/>
+<text x="482" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">C++</text>
+<text x="830" y="156" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8b9bb0">4 repos</text>
+<rect x="482" y="161" width="348" height="6" rx="3" fill="#0b0f14" stroke="#182331" stroke-width="0.8"/>
+<rect x="482" y="161" width="69.6" height="6" rx="3" fill="#7dd3fc"/>
+<text x="482" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">JavaScript</text>
+<text x="830" y="180" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8b9bb0">3 repos</text>
+<rect x="482" y="185" width="348" height="6" rx="3" fill="#0b0f14" stroke="#182331" stroke-width="0.8"/>
+<rect x="482" y="185" width="52.2" height="6" rx="3" fill="#facc15"/>
+<text x="482" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">HTML</text>
+<text x="830" y="204" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#8b9bb0">1 repo</text>
+<rect x="482" y="209" width="348" height="6" rx="3" fill="#0b0f14" stroke="#182331" stroke-width="0.8"/>
+<rect x="482" y="209" width="17.4" height="6" rx="3" fill="#f472b6"/>
+<text x="30" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#5b6b7f">github.com/ZJoker10</text>
+<text x="830" y="242" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#5b6b7f">auto-generated from GitHub API</text>
 </svg>
