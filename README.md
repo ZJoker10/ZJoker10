@@ -4,8 +4,9 @@
 
 <h1 align="center">Zeyad Kandil</h1>
 
+<!-- TODO: add expected graduation date -->
 <p align="center">
-  AI &amp; Robotics Engineer, M.Sc. candidate at Sapienza
+  AI &amp; Robotics Engineer · M.Sc. candidate at Sapienza · Rome, Italy
 </p>
 
 <p align="center">
@@ -52,11 +53,11 @@ any card below to see what shipped.
 ## Featured visuals
 
 <p align="center">
-  <img src="assets/seg-reveal.svg" alt="Real WHU aerial tile revealing a predicted building segmentation mask left to right, with a counter settling at 0.884 test IoU on WHU" width="860" />
+  <img src="assets/seg-reveal.svg" alt="Real WHU test tile with a predicted building-mask overlay sweeping left to right, counter settling at 0.884 test IoU · WHU" width="860" />
 </p>
 
 <p align="center">
-  <img src="assets/ros-graph.svg" alt="ROS 2 Demo Doctor graph: /mujoco_sim_node publishing joint states and /ik_node offering an IK action, checked read-only by ros2-demo-doctor, with 14 acceptance checks turning green to 14/14 passed" width="860" />
+  <img src="assets/ros-graph.svg" alt="ROS 2 Demo Doctor graph: /mujoco_sim_node publishing /joint_states_sim (sensor_msgs/JointState) and /ik_node serving the /compute_ik action (ik_arm/action/ComputeIK), checked read-only by ros2-demo-doctor, with 14 acceptance checks turning green to 14/14 passed" width="860" />
 </p>
 
 ---
@@ -106,8 +107,8 @@ parameters, or touches processes. Exit codes: `0` pass · `1` unmet checks · `2
 
 </details>
 
-<details>
-<summary><b>🚚 FleetOps: 3-service telemetry stack · 99.57% anomaly F1</b></summary>
+<details open>
+<summary><b>🚚 FleetOps: 3-service telemetry stack · 99.57% anomaly F1 (synthetic split)</b></summary>
 
 A three-repository robot-fleet telemetry and operations suite:
 
@@ -258,7 +259,18 @@ ships an interactive portfolio with a 2D gating slice viewer.
 - **Languages:** Python · C++ · Java · JavaScript · GLSL
 - **Robotics & simulation:** ROS 2 Jazzy · MuJoCo · OpenCV · NumPy
 - **ML & serving:** PyTorch · FastAPI · ONNX Runtime
+- **Embedded & real-time:** C++ real-time control (RoboRehab, 1 kHz loop)
 - **Infrastructure:** Docker Compose · Ansible · PostgreSQL · MQTT · Caddy · Prometheus · Grafana · Loki · GitHub Actions
+
+---
+
+<p align="center">
+  <img src="assets/today.svg" alt="Today's Lissajous glyph, last-7-day contribution counts and derived parameters, labeled with the current frame date" width="860" />
+</p>
+
+<p align="center">
+  <sub>Every visual is generated deterministically by committed Python scripts. No third-party stats service.</sub>
+</p>
 
 ---
 
@@ -269,15 +281,5 @@ ships an interactive portfolio with a 2D gating slice viewer.
   <a href="https://github.com/ZJoker10">GitHub</a> &nbsp;·&nbsp;
   <a href="https://zjoker10.github.io">Portfolio</a> &nbsp;·&nbsp;
   <a href="https://zjoker10.github.io/cv/">CV — Fast view</a> &nbsp;·&nbsp;
-  Email: <code>[EMAIL_HERE]</code>
-</p>
-
----
-
-<p align="center">
-  <img src="assets/today.svg" alt="Today's Lissajous glyph, last-7-day contribution counts and derived parameters, labeled with the current frame date" width="860" />
-</p>
-
-<p align="center">
-  <sub>Every visual is generated deterministically by committed Python scripts. No third-party stats service.</sub>
+  <a href="mailto:zeyadwael464@gmail.com">zeyadwael464@gmail.com</a>
 </p>
