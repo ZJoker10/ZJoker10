@@ -226,12 +226,12 @@ ships an interactive portfolio with a 2D gating slice viewer.
 <!-- AUTO:REPOS:START -->
 | Repository | What it does | Language | Last push |
 | :--- | :--- | :--- | :---: |
+| [study-copilot](https://github.com/ZJoker10/study-copilot) | Study Copilot — multi-agent exam prep with verified citations | `Python` | 2026-12-24 |
 | [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io) | Interactive 3D portfolio and Fast-view CV for Zeyad Kandil | `TypeScript` | 2026-12-21 |
 | [fleetops-inference](https://github.com/ZJoker10/fleetops-inference) | FastAPI + ONNX Runtime microservice for robot telemetry anomaly detection and Remaining Useful Life estimation with quantisation benchmarks. | `Python` | 2026-12-18 |
 | [fleetops-infra](https://github.com/ZJoker10/fleetops-infra) | Production-style Docker Compose + Ansible infrastructure for FleetOps: Caddy TLS edge, Prometheus/Grafana/Loki observability, backups and tested restore drills. | `Shell` | 2026-12-18 |
 | [fleetops-backend](https://github.com/ZJoker10/fleetops-backend) | Java 21 + Spring Boot fleet telemetry, alerting and live SSE API with JWT RBAC, PostgreSQL, MQTT and Prometheus. | `Java` | 2026-12-18 |
 | [ros2-demo-doctor](https://github.com/ZJoker10/ros2-demo-doctor) | Bounded read-only checklist checker for ROS 2 graphs with scrubbed receipts | `Python` | 2026-12-18 |
-| [remote-sensing-segmentation](https://github.com/ZJoker10/remote-sensing-segmentation) | Building and water segmentation on aerial/satellite imagery — 0.884 test IoU (WHU), 0.706 water IoU (LoveDA), tiled inference, shadow-based building height, and a local upload app | `Python` | 2026-12-18 |
 <!-- AUTO:REPOS:END -->
 
 ### Recent public activity
