@@ -226,7 +226,7 @@ ships an interactive portfolio with a 2D gating slice viewer.
 <!-- AUTO:REPOS:START -->
 | Repository | What it does | Language | Last push |
 | :--- | :--- | :--- | :---: |
-| [study-copilot](https://github.com/ZJoker10/study-copilot) | Study Copilot — multi-agent exam prep with verified citations and an adaptive study plan | `Python` | 2026-12-25 |
+| [study-copilot](https://github.com/ZJoker10/study-copilot) | Study Copilot — multi-agent exam prep with verified citations and an adaptive study plan | `Python` | 2026-12-26 |
 | [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io) | Interactive 3D portfolio and Fast-view CV for Zeyad Kandil | `TypeScript` | 2026-12-21 |
 | [fleetops-inference](https://github.com/ZJoker10/fleetops-inference) | FastAPI + ONNX Runtime microservice for robot telemetry anomaly detection and Remaining Useful Life estimation with quantisation benchmarks. | `Python` | 2026-12-18 |
 | [fleetops-infra](https://github.com/ZJoker10/fleetops-infra) | Production-style Docker Compose + Ansible infrastructure for FleetOps: Caddy TLS edge, Prometheus/Grafana/Loki observability, backups and tested restore drills. | `Shell` | 2026-12-18 |
@@ -237,11 +237,11 @@ ships an interactive portfolio with a 2D gating slice viewer.
 ### Recent public activity
 
 <!-- AUTO:ACTIVITY:START -->
+- **2026-12-24** · Pushed to [study-copilot](https://github.com/ZJoker10/study-copilot)
+- **2026-12-26** · Pushed to [study-copilot](https://github.com/ZJoker10/study-copilot)
 - **2026-12-25** · Merged PR [#1](https://github.com/ZJoker10/study-copilot) in [study-copilot](https://github.com/ZJoker10/study-copilot)
 - **2026-12-25** · Opened PR [#1](https://github.com/ZJoker10/study-copilot) in [study-copilot](https://github.com/ZJoker10/study-copilot)
 - **2026-12-24** · Pushed to [study-copilot](https://github.com/ZJoker10/study-copilot)
-- **2026-12-24** · Pushed to [study-copilot](https://github.com/ZJoker10/study-copilot)
-- **2026-12-24** · Created branch `y2k-design` in [study-copilot](https://github.com/ZJoker10/study-copilot)
 <!-- AUTO:ACTIVITY:END -->
 
 <p align="center">
