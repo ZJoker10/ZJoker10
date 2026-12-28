@@ -226,8 +226,8 @@ ships an interactive portfolio with a 2D gating slice viewer.
 <!-- AUTO:REPOS:START -->
 | Repository | What it does | Language | Last push |
 | :--- | :--- | :--- | :---: |
+| [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io) | Interactive 3D portfolio and Fast-view CV for Zeyad Kandil | `TypeScript` | 2026-12-28 |
 | [study-copilot](https://github.com/ZJoker10/study-copilot) | Study Copilot — multi-agent exam prep with verified citations and an adaptive study plan | `Python` | 2026-12-26 |
-| [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io) | Interactive 3D portfolio and Fast-view CV for Zeyad Kandil | `TypeScript` | 2026-12-21 |
 | [fleetops-inference](https://github.com/ZJoker10/fleetops-inference) | FastAPI + ONNX Runtime microservice for robot telemetry anomaly detection and Remaining Useful Life estimation with quantisation benchmarks. | `Python` | 2026-12-18 |
 | [fleetops-infra](https://github.com/ZJoker10/fleetops-infra) | Production-style Docker Compose + Ansible infrastructure for FleetOps: Caddy TLS edge, Prometheus/Grafana/Loki observability, backups and tested restore drills. | `Shell` | 2026-12-18 |
 | [fleetops-backend](https://github.com/ZJoker10/fleetops-backend) | Java 21 + Spring Boot fleet telemetry, alerting and live SSE API with JWT RBAC, PostgreSQL, MQTT and Prometheus. | `Java` | 2026-12-18 |
