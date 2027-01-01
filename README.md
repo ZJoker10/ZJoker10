@@ -53,7 +53,11 @@ any card below to see what shipped.
 ## Featured visuals
 
 <p align="center">
-  <img src="assets/seg-reveal.gif" alt="Animated GIF: real WHU test tile with a predicted building-mask overlay sweeping left to right, counter settling at 0.884 test IoU · WHU" width="860" />
+  <img src="assets/remote-sensing-example.png" alt="Real WHU building segmentation example from remote-sensing-segmentation: aerial input tile, ground-truth mask, predicted probability map and predicted mask overlay" width="860" />
+</p>
+
+<p align="center">
+  <sub>Committed example figure from <a href="https://github.com/ZJoker10/remote-sensing-segmentation/blob/main/docs/building_example.png"><code>remote-sensing-segmentation/docs/building_example.png</code></a> (input, ground truth, predicted probability, overlay). Not a live demo or a fresh run.</sub>
 </p>
 
 <p align="center">
@@ -215,7 +219,7 @@ heatmaps remain useful as an explainability demo.
 | **[vark-check](https://github.com/ZJoker10/vark-check)** | AI study agent that tests learning preferences instead of assuming them | Python |
 | **[Drone_Lab_V2](https://github.com/ZJoker10/Drone_Lab_V2)** | NEXUS-7: a cyberpunk drone lab in Three.js with procedural models, PBR textures and custom shaders | JavaScript · Three.js |
 | **[interactive-space-exploration](https://github.com/ZJoker10/interactive-space-exploration)** | WebGL space exploration and satellite deployment lab with a hierarchical orbital system and interactive GUI | JavaScript · Three.js |
-| **[satellite-building-segmentation](https://github.com/ZJoker10/satellite-building-segmentation)** | Preserved SatMAE++ ViT-L + SwinUNet WHU notebook experiment; reported 0.8083 IoU has no committed artifact and is not comparable to the 0.8841 ResNet34 U-Net run | Jupyter Notebook · PyTorch |
+| **[satellite-building-segmentation](https://github.com/ZJoker10/satellite-building-segmentation)** | Preserved SatMAE++ ViT-L + SwinUNet WHU notebook experiment; no committed artifact reproduces the earlier full-run score, and it is not comparable to the 0.8841 ResNet34 U-Net run | Jupyter Notebook · PyTorch |
 | **[study-copilot](https://github.com/ZJoker10/study-copilot)** | Evidence-gated study assistant (ForgeHacks 2026): cited answers, checked quizzes and grades, adaptive study plan; 101 tests | Python · FastAPI |
 
 ---
