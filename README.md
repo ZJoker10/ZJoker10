@@ -53,7 +53,7 @@ any card below to see what shipped.
 ## Featured visuals
 
 <p align="center">
-  <img src="assets/seg-reveal.svg" alt="Real WHU test tile with a predicted building-mask overlay sweeping left to right, counter settling at 0.884 test IoU · WHU" width="860" />
+  <img src="assets/seg-reveal.gif" alt="Animated GIF: real WHU test tile with a predicted building-mask overlay sweeping left to right, counter settling at 0.884 test IoU · WHU" width="860" />
 </p>
 
 <p align="center">
@@ -93,6 +93,22 @@ runs locally; no images leave the machine.
 </details>
 
 <details open>
+<summary><b>🦾 ROS 2 Inverse Kinematics Arm: 6-DOF damped least squares + MuJoCo sim</b></summary>
+
+A ROS 2 Jazzy `ik_arm` node for a 6-DOF arm: forward kinematics, numerical Jacobian and
+SVD-based damped pseudo-inverse (Levenberg–Marquardt), exposed through `/target_pose`,
+`/joint_commands`, `/joint_states`, `/ee_pose` and the `/compute_ik` action. Paired with
+[`ik_sim`](https://github.com/ZJoker10/ik_sim), a MuJoCo backend with physics and visualize
+modes; one launch file starts the arm and simulator together, and unreachable targets abort
+cleanly without moving the arm.
+
+`C++` · `ROS 2 Jazzy` · `MuJoCo` · `Eigen`
+
+[Repository](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node) · [MuJoCo simulation](https://github.com/ZJoker10/ik_sim)
+
+</details>
+
+<details open>
 <summary><b>🩺 ROS 2 Demo Doctor: 14/14 acceptance checks · 47 unit tests</b></summary>
 
 Reads one strict versioned YAML checklist and checks an expected node, a state topic (optionally
@@ -124,21 +140,6 @@ A three-repository robot-fleet telemetry and operations suite:
   drills.
 
 `Java 21` · `Spring Boot` · `FastAPI` · `ONNX Runtime` · `PostgreSQL` · `MQTT` · `Docker Compose` · `Ansible` · `Prometheus` · `Grafana` · `Loki`
-
-</details>
-
-<details>
-<summary><b>🌍 Satellite Building Segmentation: 0.8083 test IoU on WHU</b></summary>
-
-Hybrid SatMAE++ ViT-L encoder and SwinUNet decoder for building footprint extraction, with SAM
-pseudo-labels and optional GNN topology refinement. **0.8083 test IoU on WHU** with a multi-scale
-decoder that upsamples from 16×16 back to 256×256 with encoder skip connections. A separate
-notebook experiment from the production pipeline above — the two metrics come from different
-models, codebases and aggregations.
-
-`Jupyter Notebook` · `PyTorch` · `SatMAE++` · `SwinUNet`
-
-[Repository](https://github.com/ZJoker10/satellite-building-segmentation)
 
 </details>
 
@@ -186,14 +187,18 @@ telemetry. Safety is engineered into the control loop and tests, not just the do
 </details>
 
 <details>
-<summary><b>🧠 Explainable MoE Inverse Kinematics: 1.39 rad RMSE with interpretable routing</b></summary>
+<summary><b>🧠 Explainable MoE Inverse Kinematics: a negative result in end-effector space</b></summary>
 
-Mixture-of-experts inverse kinematics for the PUMA 560: four MLP experts, hard top-1 routing via
-a straight-through estimator, k-means geometric initialization and an oracle auxiliary loss. It
-matches the single-MLP baseline (**1.39 vs 1.40 rad RMSE**) while exposing gating heatmaps, and
-ships an interactive portfolio with a 2D gating slice viewer.
+Mixture-of-experts inverse kinematics for the PUMA 560, kept public as a metric-design lesson:
+four MLP experts, hard top-1 routing via a straight-through estimator, k-means geometric
+initialization and an oracle auxiliary loss. On 2000 fresh held-out targets evaluated with
+MuJoCo forward kinematics, the MoE and a single-MLP baseline both reach **0% of targets within
+10 mm and 10°** (median position error ≈250 mm), while multi-start damped least squares reaches
+**94.75%** — even though DLS has worse joint-angle RMSE (1.74 vs 1.39 rad). The old 1.39 rad
+headline was joint-space RMSE on a random split, which ranks the solvers backwards; the gating
+heatmaps remain useful as an explainability demo.
 
-`Python` · `PyTorch` · PUMA 560 · Interpretability
+`Python` · `PyTorch` · `PUMA 560` · MuJoCo · Interpretability
 
 [Repository](https://github.com/ZJoker10/ik_moe)
 
@@ -205,13 +210,13 @@ ships an interactive portfolio with a 2D gating slice viewer.
 
 | Project | What it is | Stack |
 |:--------|:-----------|:------|
-| **[ik-arm-inverse-kinematics-ros2-node](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node)** | ROS 2 node for 6-DOF arm IK: forward kinematics, numerical Jacobian, SVD-based damped pseudo-inverse (Levenberg–Marquardt), action interface and tests | C++ · ROS 2 |
-| **[ik_sim](https://github.com/ZJoker10/ik_sim)** | MuJoCo arm simulator companion for the IK node | Python · MuJoCo |
 | **[failure-mode-atlas](https://github.com/ZJoker10/failure-mode-atlas)** | Evidence-linked failure-mode atlas for a university robotics course — every claim cites a document and page; 17 rules, 27 entries, 82 tests, no LLM calls | Python |
 | **[distilml](https://github.com/ZJoker10/distilml)** | Train, compare and explain ML models built from scratch in NumPy, with an interactive dashboard | Python · NumPy |
 | **[vark-check](https://github.com/ZJoker10/vark-check)** | AI study agent that tests learning preferences instead of assuming them | Python |
 | **[Drone_Lab_V2](https://github.com/ZJoker10/Drone_Lab_V2)** | NEXUS-7: a cyberpunk drone lab in Three.js with procedural models, PBR textures and custom shaders | JavaScript · Three.js |
 | **[interactive-space-exploration](https://github.com/ZJoker10/interactive-space-exploration)** | WebGL space exploration and satellite deployment lab with a hierarchical orbital system and interactive GUI | JavaScript · Three.js |
+| **[satellite-building-segmentation](https://github.com/ZJoker10/satellite-building-segmentation)** | Preserved SatMAE++ ViT-L + SwinUNet WHU notebook experiment; reported 0.8083 IoU has no committed artifact and is not comparable to the 0.8841 ResNet34 U-Net run | Jupyter Notebook · PyTorch |
+| **[study-copilot](https://github.com/ZJoker10/study-copilot)** | Evidence-gated study assistant (ForgeHacks 2026): cited answers, checked quizzes and grades, adaptive study plan; 101 tests | Python · FastAPI |
 
 ---
 
