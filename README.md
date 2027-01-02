@@ -20,6 +20,10 @@
   AI &amp; Robotics Engineer · M.Sc. candidate at Sapienza · Rome, Italy
 </p>
 
+<p align="center">
+  building systems that perceive, reason, and move — with reproducible metrics and open-source tools.
+</p>
+
 ---
 
 ## Featured projects
