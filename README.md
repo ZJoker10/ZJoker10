@@ -177,22 +177,22 @@ heatmaps remain useful as an explainability demo.
 <!-- AUTO:REPOS:START -->
 | Repository | What it does | Language | Last push |
 | :--- | :--- | :--- | :---: |
-| [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io) | Interactive 3D portfolio and Fast-view CV for Zeyad Kandil | `TypeScript` | 2026-12-28 |
-| [study-copilot](https://github.com/ZJoker10/study-copilot) | Study Copilot — multi-agent exam prep with verified citations and an adaptive study plan | `Python` | 2026-12-26 |
-| [fleetops-inference](https://github.com/ZJoker10/fleetops-inference) | FastAPI + ONNX Runtime microservice for robot telemetry anomaly detection and Remaining Useful Life estimation with quantisation benchmarks. | `Python` | 2026-12-18 |
-| [fleetops-infra](https://github.com/ZJoker10/fleetops-infra) | Production-style Docker Compose + Ansible infrastructure for FleetOps: Caddy TLS edge, Prometheus/Grafana/Loki observability, backups and tested restore drills. | `Shell` | 2026-12-18 |
-| [fleetops-backend](https://github.com/ZJoker10/fleetops-backend) | Java 21 + Spring Boot fleet telemetry, alerting and live SSE API with JWT RBAC, PostgreSQL, MQTT and Prometheus. | `Java` | 2026-12-18 |
-| [ros2-demo-doctor](https://github.com/ZJoker10/ros2-demo-doctor) | Bounded read-only checklist checker for ROS 2 graphs with scrubbed receipts | `Python` | 2026-12-18 |
+| [ik-arm-inverse-kinematics-ros2-node](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node) | ROS 2 node for 6-DOF arm inverse kinematics — forward kinematics, numerical Jacobian, SVD-based damped pseudo-inverse (Levenberg-Marquardt), IK action interface and tests | `C++` | 2027-01-02 |
+| [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io) | Interactive 3D portfolio and Fast-view CV for Zeyad Kandil | `TypeScript` | 2027-01-01 |
+| [remote-sensing-segmentation](https://github.com/ZJoker10/remote-sensing-segmentation) | Building and water segmentation on aerial/satellite imagery — 0.884 test IoU (WHU), 0.706 water IoU (LoveDA), tiled inference, shadow-based building height, and a local upload app | `Python` | 2027-01-01 |
+| [ik_moe](https://github.com/ZJoker10/ik_moe) | Explainable Mixture-of-Experts inverse kinematics on a 6-DOF PUMA 560 — held-out end-effector evaluation documents that MoE/MLP collapse while damped least squares succeeds | `Python` | 2027-01-01 |
+| [satellite-building-segmentation](https://github.com/ZJoker10/satellite-building-segmentation) | Building footprint segmentation with a SatMAE++ ViT-L encoder and SwinUNet decoder — SAM pseudo-labels, GNN refinement; verified quick-run metrics only (full-run scores withdrawn) | `Jupyter Notebook` | 2027-01-01 |
+| [AirSculpt](https://github.com/ZJoker10/AirSculpt) | CPU-only webcam hand-gesture 3D air sculpting: MediaPipe tracking, optional trained gesture classifier, ModernGL tubes, and OBJ+MTL export | `Python` | 2027-01-01 |
 <!-- AUTO:REPOS:END -->
 
 ### Recent public activity
 
 <!-- AUTO:ACTIVITY:START -->
-- **2026-12-26** · Pushed to [study-copilot](https://github.com/ZJoker10/study-copilot)
-- **2026-12-26** · Pushed to [study-copilot](https://github.com/ZJoker10/study-copilot)
-- **2026-12-25** · Created branch `competition/zyrelyx` in [study-copilot](https://github.com/ZJoker10/study-copilot)
-- **2026-12-25** · Merged PR [#1](https://github.com/ZJoker10/study-copilot) in [study-copilot](https://github.com/ZJoker10/study-copilot)
-- **2026-12-25** · Opened PR [#1](https://github.com/ZJoker10/study-copilot) in [study-copilot](https://github.com/ZJoker10/study-copilot)
+- **2027-01-02** · Merged PR [#1](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node) in [ik-arm-inverse-kinematics-ros2-node](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node)
+- **2027-01-02** · Opened PR [#1](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node) in [ik-arm-inverse-kinematics-ros2-node](https://github.com/ZJoker10/ik-arm-inverse-kinematics-ros2-node)
+- **2027-01-01** · Merged PR [#5](https://github.com/ZJoker10/ZJoker10.github.io) in [ZJoker10.github.io](https://github.com/ZJoker10/ZJoker10.github.io)
+- **2027-01-01** · Merged PR [#1](https://github.com/ZJoker10/ik_moe) in [ik_moe](https://github.com/ZJoker10/ik_moe)
+- **2027-01-01** · Merged PR [#1](https://github.com/ZJoker10/remote-sensing-segmentation) in [remote-sensing-segmentation](https://github.com/ZJoker10/remote-sensing-segmentation)
 <!-- AUTO:ACTIVITY:END -->
 
 <p align="center">
